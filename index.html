@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Pose Party</title>
+  <meta name="theme-color" content="#f6c9d6">
+  <meta name="description" content="Pick a card, strike the gymnastics pose, collect the sticker.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="css/figure.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <!-- HOME -->
+  <main id="screen-home" class="screen active">
+    <button class="icon-btn top-right" id="btn-settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>
+    </button>
+    <div class="home-wrap">
+      <div class="home-hero">
+        <div class="hero-ring"><div id="hero-figure"></div></div>
+      </div>
+      <div class="home-text">
+        <p class="hello" id="hello">Hello, gymnast!</p>
+        <h1 class="logo">Pose <span>Party</span></h1>
+        <div class="home-stats">
+          <div class="stat"><b id="stat-streak">0</b><span>day streak</span></div>
+          <div class="stat"><b id="stat-stickers">0/30</b><span>stickers</span></div>
+          <div class="stat"><b id="stat-total">0</b><span>poses done</span></div>
+        </div>
+        <div class="levels" id="levels" role="group" aria-label="Difficulty">
+          <button data-level="1">Easy</button><button data-level="2">Medium</button><button data-level="3">Hard</button><button data-level="mix">Mix</button>
+        </div>
+        <div class="home-actions">
+          <button class="btn btn-primary btn-xl" id="btn-play">Play</button>
+          <button class="btn btn-soft" id="btn-routine">Routine</button>
+          <button class="btn btn-soft" id="btn-friend">With a friend</button>
+          <button class="btn btn-soft" id="btn-album">My Album</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- TABLE: shuffle and pick -->
+  <main id="screen-table" class="screen">
+    <header class="bar">
+      <button class="icon-btn" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+      <h2 id="table-title">Shuffling...</h2>
+      <span class="bar-space"></span>
+    </header>
+    <div id="table" class="table"></div>
+    <div class="table-foot" id="table-foot"></div>
+  </main>
+
+  <!-- POSE: reveal, countdown, hold -->
+  <main id="screen-pose" class="screen">
+    <header class="bar">
+      <button class="icon-btn" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+      <h2><span id="pose-phase">Your pose</span><small class="tag" id="pose-tag" hidden></small></h2>
+      <span class="bar-space"></span>
+    </header>
+    <div class="pose-wrap">
+      <div class="bigcard" id="bigcard"></div>
+      <div class="pose-side">
+        <div class="timer" id="timer">
+          <svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-fg" id="ring" cx="60" cy="60" r="52"/></svg>
+          <div class="timer-num" id="timer-num">3</div>
+          <div class="timer-label" id="timer-label">get ready</div>
+        </div>
+        <p class="pose-msg" id="pose-msg"></p>
+        <div class="pose-actions" id="pose-actions"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- WARM-UP -->
+  <main id="screen-warm" class="screen">
+    <header class="bar">
+      <button class="icon-btn" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+      <h2>Warm-up time!</h2>
+      <span class="bar-space"></span>
+    </header>
+    <div class="warm-wrap">
+      <div class="warm-fig" id="warm-fig"></div>
+      <div class="warm-side">
+        <h3 id="warm-name">Jumping jacks</h3>
+        <p id="warm-hint"></p>
+        <div class="warm-num" id="warm-num">15</div>
+        <div class="bar-track"><div class="bar-fill" id="warm-bar"></div></div>
+        <button class="btn btn-soft" id="btn-warm-skip">Skip warm-up</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- STAGE: turn hand-over and results -->
+  <main id="screen-stage" class="screen">
+    <header class="bar">
+      <button class="icon-btn" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+      <h2 id="stage-small"></h2>
+      <span class="bar-space"></span>
+    </header>
+    <div class="stage-wrap">
+      <h1 id="stage-title"></h1>
+      <p id="stage-sub"></p>
+      <div id="stage-body"></div>
+      <div class="stage-actions" id="stage-actions"></div>
+    </div>
+  </main>
+
+  <!-- ALBUM -->
+  <main id="screen-album" class="screen">
+    <header class="bar">
+      <button class="icon-btn" data-go="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20h-5.5v-5h-5v5H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+      <h2>My Album</h2>
+      <span class="bar-space"></span>
+    </header>
+    <div class="tabs">
+      <button class="tab active" data-tab="stickers">Stickers</button>
+      <button class="tab" data-tab="learning">Learning</button>
+      <button class="tab" data-tab="diary">Diary</button>
+    </div>
+    <div class="album-scroll">
+      <div id="tab-stickers"></div>
+      <div id="tab-learning" hidden></div>
+      <div id="tab-diary" hidden></div>
+    </div>
+  </main>
+
+  <!-- SETTINGS -->
+  <div class="modal" id="modal-settings" hidden>
+    <div class="sheet wide">
+      <h3>Settings</h3>
+      <div class="set-cols">
+        <div class="set-col">
+          <label class="field"><span>Gymnast's name</span><input id="set-name" type="text" maxlength="16" placeholder="Type a name" autocomplete="off"></label>
+          <label class="switch-row"><span>Music</span><input type="checkbox" id="set-music"><i></i></label>
+          <label class="switch-row"><span>Voice</span><input type="checkbox" id="set-voice"><i></i></label>
+          <label class="switch-row"><span>Hold timer<small>Off: tap "I did it!" instead</small></span><input type="checkbox" id="set-timer"><i></i></label>
+          <label class="switch-row"><span>Warm-up<small>One minute before Medium and Hard, once a day</small></span><input type="checkbox" id="set-warmup"><i></i></label>
+        </div>
+        <div class="set-col">
+          <div class="look">
+            <div class="look-fig" id="look-fig"></div>
+            <div class="look-opts">
+              <span>My gymnast</span>
+              <div class="seg" id="sw-art"><button data-art="1">Soft toy</button><button data-art="0">Custom</button></div>
+              <div class="look-custom" id="look-custom">
+              <div class="swatches" id="sw-skin" aria-label="Skin"></div>
+              <div class="swatches" id="sw-hair" aria-label="Hair"></div>
+              <div class="swatches" id="sw-leo" aria-label="Leotard"></div>
+              <div class="seg" id="sw-style"><button data-style="sticker">Sticker</button><button data-style="color">Colour</button><button data-style="silhouette">Shadow</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sheet-actions">
+        <button class="btn btn-ghost" id="btn-reset">Start album again</button>
+        <button class="btn btn-primary" id="btn-settings-close">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WELCOME (first run) -->
+  <div class="modal" id="modal-welcome" hidden>
+    <div class="sheet center">
+      <h3>Welcome to Pose Party!</h3>
+      <p>What is your name, gymnast?</p>
+      <input id="welcome-name" class="big-input" type="text" maxlength="16" placeholder="Your name" autocomplete="off">
+      <p class="safety">Play in a clear space on a mat or soft floor. Warm up first, and stop if anything hurts.</p>
+      <button class="btn btn-primary btn-xl" id="btn-welcome-go">Let's go!</button>
+    </div>
+  </div>
+
+  <!-- FRIEND SETUP -->
+  <div class="modal" id="modal-friend" hidden>
+    <div class="sheet center">
+      <h3>Play with a friend</h3>
+      <p>Take turns on this tablet. Harder poses score more points!</p>
+      <div class="players" id="friend-players"></div>
+      <div class="seg" id="friend-rounds"><button data-rounds="3" class="active">3 turns each</button><button data-rounds="5">5 turns each</button></div>
+      <div class="sheet-actions">
+        <button class="btn btn-ghost" id="btn-friend-cancel">Cancel</button>
+        <button class="btn btn-primary" id="btn-friend-go">Start</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKER DETAIL and HOW-TO share this sheet -->
+  <div class="modal" id="modal-info" hidden>
+    <div class="sheet center" id="info-body"></div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <div id="confetti" aria-hidden="true"></div>
+  <audio id="music" src="audio/music-cozy.mp3" loop preload="auto"></audio>
+
+  <script src="js/poses.js"></script>
+  <script src="js/tips.js"></script>
+  <script src="art/art.js"></script>
+  <script src="js/figure.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

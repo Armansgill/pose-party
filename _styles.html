@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pose Party · Gymnast gallery</title>
+<link rel="stylesheet" href="css/figure.css">
+<style>
+body{margin:2rem auto;width:94%;max-width:1180px;background:#fff9f1;color:#583246;font:600 16px system-ui}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:26px;color:#ce4278}
+h2{font-size:18px;margin:26px 0 12px}
+select{font:inherit;color:inherit;padding:8px 14px;border:1px solid #efccce;border-radius:20px;background:#fff}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,45%),1fr));gap:14px}
+figure{margin:0;text-align:center;font-size:14px}
+.art{aspect-ratio:1;border-radius:14%;background:#fce1e8;margin-bottom:6px;max-width:380px;margin-inline:auto}
+figure:nth-child(4n+2) .art{background:#fbecc7}
+figure:nth-child(4n+3) .art{background:#deefe5}
+figure:nth-child(4n) .art{background:#e7e0fa}
+</style>
+<header><h1>Pose Party · Gymnast gallery</h1>
+<select aria-label="Figure style"><option value="toy">Soft toy</option><option value="all">Compare styles</option><option value="sticker">Sticker</option><option value="color">Colour</option><option value="silhouette">Shadow</option></select></header>
+<main></main>
+<script src="js/poses.js"></script><script src="art/art.js"></script><script src="js/figure.js"></script>
+<script>
+const picker=document.querySelector('select');
+const requested=new URLSearchParams(location.search).get('ids');
+const groups=requested ? [['Selected poses',requested.split(',').map(id=>POSE_BY_ID[id]||WARM_POSES[id.replace(/^warm-/,'')]).filter(p=>p?.id)]] :
+ [...[1,2,3].map(l=>[LEVELS[l].name,POSES.filter(p=>p.level===l)]),['Warm-up',Object.values(WARM_POSES)]];
+function draw(){
+ const styles=[...picker.options].filter(o=>picker.value==='all'?o.value!=='all':o.value===picker.value);
+ document.querySelector('main').innerHTML=groups.map(([group,poses])=>styles.map(s=>
+ '<h2>'+group+' · '+s.textContent+'</h2><section>'+poses.map(p=>
+ '<figure><div class="art">'+poseFigure(p,{style:s.value,drawn:s.value!=='toy'})+'</div><figcaption>'+(p.name||p.id)+'</figcaption></figure>'
+ ).join('')+'</section>').join('')).join('');
+}
+picker.onchange=draw;draw();
+</script></html>
